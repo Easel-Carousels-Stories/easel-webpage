@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support – Easel</title>
+<meta name="description" content="Help with Easel, the carousel and story layout app for photographers: answers to common questions, the contact email, and a form to report a bug or suggest a feature.">
+<meta property="og:title" content="Support – Easel">
+<meta property="og:description" content="Questions about Easel, the contact email, and a form to report a bug or suggest a feature.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easel-carousels-stories.github.io/easel-webpage/support.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="support">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap top-inner">
+<a class="brand" href="./">
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<rect x="18" y="16" width="28" height="26" fill="var(--accent)"/>
+<path d="M10 10h34v5H15v30h-5z" fill="currentColor"/>
+<path d="M54 54H20v-5h29V19h5z" fill="currentColor"/>
+</svg>Easel</a>
+<nav aria-label="Site">
+<a class="wide" href="./#rules">Blueprints</a>
+<a class="wide" href="./#export">Export</a>
+<a href="support.html" aria-current="page">Support</a>
+</nav>
+</div>
+</header>
+
+<main id="main" class="wrap page">
+<p class="kicker">Easel · Support</p>
+<h1>Support</h1>
+<p class="lede">Answers to the questions people ask most, and a form to report a bug or suggest a feature. You can also write to <a href="mailto:mateoas@icloud.com">mateoas@icloud.com</a>.</p>
+
+<h2 id="questions">Questions</h2>
+<div class="faq">
+<details>
+<summary>What is Easel?</summary>
+<p>An app that lays out Instagram carousels (4:5 and 1:1) and stories (9:16) from your own photos and text. You set your rules once, in a blueprint: margins, grid, borders, where the text goes, its font and size. Every slide follows them, and Easel exports the slides in order, converted to sRGB, resized to 1080 px wide and sharpened for the screen. It does layout only: no stickers, effects or AI images.</p>
+</details>
+<details>
+<summary>When can I get it?</summary>
+<p>Easel is in development, and there is no release date yet. This page will link to the App Store once it is there.</p>
+</details>
+<details>
+<summary>Is it free?</summary>
+<p>Yes. Easel is planned as a free app, with no subscription.</p>
+</details>
+<details>
+<summary>Which devices will it run on?</summary>
+<p>iPhone, iPad and Mac, as one app. Your projects are planned to sync between them through your own iCloud account.</p>
+</details>
+<details>
+<summary>What happens to my photos?</summary>
+<p>They stay yours. Easel needs no account, shows no ads and tracks nothing. Your photos and projects stay on your devices and, once sync is built, in your own iCloud, which we never see. The <a href="https://easel-carousels-stories.github.io/easel-legal-docs/datenschutzerklaerung.en.html">privacy policy</a> has the details.</p>
+</details>
+</div>
+
+<h2 id="send-feedback">Send Feedback</h2>
+<p class="lede">Found a bug, or have an idea for Easel? Tell us here; no account needed.</p>
+
+<form id="feedback" novalidate>
+<fieldset>
+<legend>Kind</legend>
+<label><input type="radio" name="type" value="bug" checked> Bug report</label>
+<label><input type="radio" name="type" value="feature"> Feature request</label>
+</fieldset>
+
+<label for="title">Title</label>
+<input id="title" name="title" type="text" maxlength="200" autocomplete="off" required>
+
+<label for="body">Description</label>
+<textarea id="body" name="body" rows="8" maxlength="10000" required></textarea>
+<p class="hint">Your report goes to Easel’s private issue tracker. Leave out anything personal you don’t want us to read; to hear back, write to us by email instead.</p>
+
+<!-- Left empty by people; bots that fill every field are dropped. -->
+<div class="trap" aria-hidden="true">
+<label for="website">Website</label>
+<input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<button type="submit">Send</button>
+</form>
+</main>
+
+<footer class="site-foot">
+<div class="wrap foot">
+<p>© 2026 Easel · Carousels &amp; Stories</p>
+<nav aria-label="Legal">
+<a href="support.html">Support</a>
+<a href="https://easel-carousels-stories.github.io/easel-legal-docs/impressum.en.html">Legal Notice</a>
+<a href="https://easel-carousels-stories.github.io/easel-legal-docs/datenschutzerklaerung.en.html">Privacy Policy</a>
+<a href="https://easel-carousels-stories.github.io/easel-legal-docs/nutzungsbedingungen.en.html">Terms of Use</a>
+</nav>
+</div>
+</footer>
+
+<script>
+// Posts to the same endpoint and contract as the app's feedback form will
+// (Easel-Carousels-Stories/easel-feedback): { type, title, body, version }.
+// The function writes `version` into the issue footer as `_Easel v<version>_`.
+const ENDPOINT = 'https://easel-feedback.vercel.app/api/feedback';
+const WEB_VERSION = '? via website';
+
+const form = document.getElementById('feedback');
+const status = document.getElementById('status');
+const button = form.querySelector('button');
+
+function show(message, kind) {
+    status.textContent = message;
+    status.className = kind || '';
+}
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const title = form.title.value.trim();
+    const body = form.body.value.trim();
+    if (!title || !body) {
+        show('Title and description are required.', 'error');
+        return;
+    }
+    if (form.website.value) {
+        form.reset();
+        show('Thank you! Your feedback was sent.', 'ok');
+        return;
+    }
+
+    button.disabled = true;
+    show('Sending…');
+    let response;
+    try {
+        response = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: form.type.value, title, body, version: WEB_VERSION }),
+        });
+    } catch {
+        button.disabled = false;
+        show('Couldn’t reach the feedback service. Check your connection and try again.', 'error');
+        return;
+    }
+    const result = await response.json().catch(() => null);
+    button.disabled = false;
+    if (response.ok && result && result.ok === true) {
+        form.reset();
+        show('Thank you! Your feedback was sent.', 'ok');
+    } else {
+        show('Could not send feedback. Please try again.', 'error');
+    }
+});
+</script>
+</body>
+</html>
