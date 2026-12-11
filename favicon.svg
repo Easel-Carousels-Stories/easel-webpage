@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A placeholder mark until the app icon exists: a print on an
+       enlarging easel, held square by two L-shaped blades. -->
+  <style>
+    .paper { fill: #fbf9f5; }
+    .blade { fill: #1c1a17; }
+    .image { fill: #a3341f; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #1c1a18; }
+      .blade { fill: #efe9df; }
+      .image { fill: #f0745c; }
+    }
+  </style>
+  <rect class="paper" x="4" y="4" width="56" height="56" rx="6"/>
+  <rect class="image" x="18" y="16" width="28" height="26"/>
+  <path class="blade" d="M10 10h34v5H15v30h-5z"/>
+  <path class="blade" d="M54 54H20v-5h29V19h5z"/>
+</svg>
